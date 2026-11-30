@@ -4,3 +4,6 @@ target/
 *.iml
 .github/
 .vscode/
+target/
+.idea/
+.vscode/
