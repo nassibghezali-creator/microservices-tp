@@ -363,6 +363,9 @@ docker-compose ps
 ```
  
 1. Ouvrir `http://localhost:8024` : le dashboard Axon Server s'affiche, et **Overview** liste `command-side` et `query-side`.
+   
+   ![Dashboard Axon Server](images/axon-dashboard.png)
+   
 2. Créer un livre (PowerShell) :
 ```powershell
 Invoke-RestMethod -Method Post -Uri http://localhost:8081/books `
