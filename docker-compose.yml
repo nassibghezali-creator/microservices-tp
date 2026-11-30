@@ -75,3 +75,36 @@ services:
       - eureka-server
       - order-service
     restart: on-failure
+
+  # --- TP6 : CQRS et Event Sourcing avec Axon ---
+  axon-server:
+    image: axoniq/axonserver
+    container_name: axon-server
+    ports:
+      - "8024:8024"   # Dashboard web
+      - "8124:8124"   # Port gRPC pour les applications
+    networks:
+      - microservice-network
+
+  command-side:
+    build: ./command-side
+    container_name: command-side
+    ports:
+      - "8081:8081"
+    networks:
+      - microservice-network
+    depends_on:
+      - axon-server
+    restart: on-failure
+
+  query-side:
+    build: ./query-side
+    container_name: query-side
+    ports:
+      - "8082:8082"
+    networks:
+      - microservice-network
+    depends_on:
+      - axon-server
+    restart: on-failure
+

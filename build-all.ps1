@@ -5,7 +5,7 @@
 
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
-$projects = @("eureka-server", "config-server", "demo", "order-service", "zuul-gateway")
+$projects = @("eureka-server", "config-server", "demo", "order-service", "zuul-gateway", "command-side", "query-side")
 $useMvn = [bool](Get-Command mvn -ErrorAction SilentlyContinue)
 
 if ($useMvn) {
