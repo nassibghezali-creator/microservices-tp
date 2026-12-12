@@ -4,3 +4,9 @@ target/
 *.iml
 .github/
 .vscode/
+<<<<<<< HEAD
+=======
+target/
+.idea/
+.vscode/
+>>>>>>> aa1b7c644781544faeea46b9e17565e9b8aea633
