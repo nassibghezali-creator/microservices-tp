@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zuul-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zuul-gateway
+  template:
+    metadata:
+      labels:
+        app: zuul-gateway
+    spec:
+      containers:
+        - name: zuul-gateway
+          image: zuul-gateway:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8765
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "docker"
+            - name: SPRING_CLOUD_CONFIG_URI
+              value: "http://config-server:8888"
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zuul-gateway
+spec:
+  selector:
+    app: zuul-gateway
+  ports:
+    - port: 8765
+      targetPort: 8765
+  type: NodePort

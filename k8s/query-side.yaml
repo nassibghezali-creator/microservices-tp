@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: query-side
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: query-side
+  template:
+    metadata:
+      labels:
+        app: query-side
+    spec:
+      containers:
+        - name: query-side
+          image: query-side:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8082
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: query-side
+spec:
+  selector:
+    app: query-side
+  ports:
+    - port: 8082
+      targetPort: 8082
+  type: ClusterIP

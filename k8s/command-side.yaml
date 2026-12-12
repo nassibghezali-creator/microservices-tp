@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: command-side
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: command-side
+  template:
+    metadata:
+      labels:
+        app: command-side
+    spec:
+      containers:
+        - name: command-side
+          image: command-side:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: command-side
+spec:
+  selector:
+    app: command-side
+  ports:
+    - port: 8081
+      targetPort: 8081
+  type: ClusterIP
